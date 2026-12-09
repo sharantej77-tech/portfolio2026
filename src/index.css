@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-carbon: #080A0F;
+  --color-obsidian: #101214;
+  --color-midnight: #111C2B;
+  --color-warm-paper: #F1F0EB;
+  --color-paper-muted: #E2E2E5;
+  --color-cobalt: #315CBB;
+  --color-cobalt-light: #89A9FF;
+  --color-steel: #777D86;
+  --color-ink-muted: #AAABAE;
+  --color-outline-dark: #252E3D;
+}
+
+@layer base {
+  html {
+    background-color: #080A0F;
+    color: #F1F0EB;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #080A0F;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #89A9FF;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-outline-warm {
+  -webkit-text-stroke: 1.5px #F1F0EB;
+  color: transparent;
+}
+
+.text-outline-cobalt {
+  -webkit-text-stroke: 1.5px #89A9FF;
+  color: transparent;
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes kinetic-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes kinetic-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes float-ambient {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes float-ambient-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+.kinetic-track-left {
+  animation: kinetic-marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.kinetic-track-right {
+  animation: kinetic-marquee-right 38s linear infinite;
+  will-change: transform;
+}
+
+.kinetic-ribbon:hover .kinetic-track-left,
+.kinetic-ribbon:hover .kinetic-track-right {
+  animation-play-state: paused;
+}
+
+.animate-float-slow {
+  animation: float-ambient 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-alt {
+  animation: float-ambient-reverse 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

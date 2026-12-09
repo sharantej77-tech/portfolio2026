@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c12">
+  <meta name="description" content="A photo wall of field notes, wildlife, travel, events, and moments behind the lens by Sharan Tej.">
+  <title>Photo Wall — Sharan Tej</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #090c12;
+      color: #f4f1e9;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: radial-gradient(ellipse at 50% -10%, #19253b 0, #090c12 42rem); }
+    a { color: inherit; }
+    .topbar { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 5vw, 4rem); border-bottom: 1px solid #293142; background: rgb(9 12 18 / 88%); backdrop-filter: blur(16px); }
+    .wordmark, .back-link, .eyebrow, figcaption { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .12em; }
+    .wordmark { font-size: .75rem; color: #a9c2ff; }
+    .back-link { font-size: .7rem; text-decoration: none; color: #d9deea; }
+    .back-link:hover { color: #a9c2ff; }
+    main { width: min(1500px, 100%); margin: 0 auto; padding: clamp(2.5rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem) 5rem; }
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #293142; }
+    .eyebrow { margin: 0 0 .75rem; color: #8eacfa; font-size: .7rem; }
+    h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 6rem); font-weight: 600; line-height: .96; letter-spacing: -.06em; text-transform: uppercase; }
+    .intro-copy { max-width: 26rem; margin: 1rem 0 0; color: #a5adbd; line-height: 1.7; }
+    .photo-wall { columns: 240px; column-gap: 1rem; }
+    .photo-card { break-inside: avoid; margin: 0 0 1rem; overflow: hidden; border: 1px solid #293142; background: #101621; }
+    .photo-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .photo-button img { display: block; width: 100%; height: auto; transition: transform 500ms cubic-bezier(.16, 1, .3, 1), opacity 300ms ease; }
+    .photo-button:hover img, .photo-button:focus-visible img { transform: scale(1.025); opacity: .9; }
+    .photo-button:focus-visible { outline: 2px solid #8eacfa; outline-offset: -2px; }
+    figcaption { display: flex; justify-content: space-between; gap: .75rem; padding: .8rem .9rem; color: #8f99ab; font-size: .62rem; }
+    .lightbox { width: min(96vw, 1400px); max-width: none; max-height: 94vh; padding: 0; overflow: hidden; border: 1px solid #46536b; background: #090c12; color: #f4f1e9; }
+    .lightbox::backdrop { background: rgb(3 5 9 / 90%); backdrop-filter: blur(8px); }
+    .viewer-bar { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: .85rem 1rem; border-bottom: 1px solid #293142; }
+    .viewer-controls { display: flex; gap: .5rem; }
+    .viewer-controls button { min-width: 2.5rem; min-height: 2.5rem; border: 1px solid #46536b; background: #101621; color: #f4f1e9; cursor: pointer; }
+    .viewer-controls button:hover { border-color: #a9c2ff; }
+    .viewer-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; max-height: calc(94vh - 4.5rem); padding: .75rem; }
+    .viewer-image { display: block; max-width: 100%; max-height: calc(94vh - 6rem); width: auto; height: auto; margin: auto; object-fit: contain; }
+    .viewer-arrow { width: 2.75rem; height: 3rem; border: 1px solid #46536b; background: rgb(16 22 33 / 90%); color: #fff; font-size: 1.4rem; cursor: pointer; }
+    .viewer-arrow:hover { border-color: #a9c2ff; }
+    footer { padding: 1.5rem clamp(1rem, 5vw, 4rem); border-top: 1px solid #293142; color: #7f899a; font-size: .75rem; text-align: center; }
+    @media (max-width: 600px) {
+      .intro { display: block; }
+      .photo-wall { columns: 2; column-gap: .65rem; }
+      .photo-card { margin-bottom: .65rem; }
+      figcaption { padding: .65rem; font-size: .56rem; }
+      .viewer-stage { grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem; gap: .35rem; padding: .4rem; }
+      .viewer-arrow { width: 2.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="wordmark">SHARAN TEJ / PHOTO ARCHIVE</span>
+    <a class="back-link" href="code.html">← RETURN TO PORTFOLIO</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A WALL OF MOMENTS / FIELD TO FRAME</p>
+        <h1 id="page-title">The Photo Wall</h1>
+        <p class="intro-copy">A growing collection of people, places, events, wildlife, and the moments in between. Select any photo to view it up close.</p>
+      </div>
+    </section>
+    <section class="photo-wall" id="photo-wall" aria-label="Photo collection"></section>
+  </main>
+  <footer>SHARAN TEJ · VISUAL STORYTELLING</footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <div class="viewer-bar">
+      <div class="viewer-controls">
+        <button type="button" id="close-viewer" aria-label="Close photo viewer">×</button>
+      </div>
+    </div>
+    <div class="viewer-stage">
+      <button type="button" class="viewer-arrow" id="previous-photo" aria-label="Previous photo">‹</button>
+      <img class="viewer-image" id="viewer-image" alt="">
+      <button type="button" class="viewer-arrow" id="next-photo" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
+
+  <script>
+    const earlyPhotos = [
+      "dronetech.jpg",
+      "landscape.jpg",
+      "potrate (1).jpg",
+      "potrate (2).jpg",
+      ...[1, 5, 6, 7].map(number => `photo_${number}_2026-12-09_12-21-22.jpg`),
+      ...[...Array.from({ length: 15 }, (_, index) => index + 8), 24, 25, 26, 27, 28]
+        .map(number => `photo_${number}_2026-12-09_12-21-23.jpg`)
+    ];
+    const omittedPhotos = new Set([
+      "photo_24_2026-12-09_13-27-35.jpg",
+      "photo_25_2026-12-09_13-27-35.jpg",
+      "photo_26_2026-12-09_13-27-35.jpg",
+      "photo_75_2026-12-09_13-27-35.jpg",
+      "photo_80_2026-12-09_13-27-35.jpg",
+      "photo_82_2026-12-09_13-27-35.jpg"
+    ]);
+    const recentPhotos = Array.from({ length: 92 }, (_, index) => `photo_${index + 1}_2026-12-09_13-27-35.jpg`)
+      .filter(filename => !omittedPhotos.has(filename));
+    const extraPhotos = Array.from({ length: 10 }, (_, index) => `photo_${index + 1}_2026-12-09_13-27-42.jpg`);
+    const photoFiles = [...earlyPhotos, ...recentPhotos, ...extraPhotos];
+    for (let index = photoFiles.length - 1; index > 0; index--) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      [photoFiles[index], photoFiles[randomIndex]] = [photoFiles[randomIndex], photoFiles[index]];
+    }
+    const photoWall = document.getElementById("photo-wall");
+    const lightbox = document.getElementById("lightbox");
+    const viewerImage = document.getElementById("viewer-image");
+    let activePhotoIndex = 0;
+    let lastFocusedElement = null;
+
+    photoFiles.forEach((filename, index) => {
+      const figure = document.createElement("figure");
+      figure.className = "photo-card";
+      const button = document.createElement("button");
+      button.className = "photo-button";
+      button.type = "button";
+      button.setAttribute("aria-label", "View photo");
+      const image = document.createElement("img");
+      image.src = filename;
+      image.alt = "Photograph from Sharan Tej's collection";
+      image.loading = "lazy";
+      image.decoding = "async";
+      const caption = document.createElement("figcaption");
+      caption.textContent = "VIEW PHOTO ↗";
+      button.append(image);
+      figure.append(button, caption);
+      button.addEventListener("click", () => {
+        lastFocusedElement = button;
+        showPhoto(index);
+      });
+      photoWall.append(figure);
+    });
+
+    function showPhoto(index) {
+      activePhotoIndex = (index + photoFiles.length) % photoFiles.length;
+      viewerImage.src = photoFiles[activePhotoIndex];
+      viewerImage.alt = "Photograph from Sharan Tej's collection";
+      if (!lightbox.open) lightbox.showModal();
+    }
+
+    document.getElementById("close-viewer").addEventListener("click", () => lightbox.close());
+    document.getElementById("previous-photo").addEventListener("click", () => showPhoto(activePhotoIndex - 1));
+    document.getElementById("next-photo").addEventListener("click", () => showPhoto(activePhotoIndex + 1));
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("close", () => {
+      viewerImage.removeAttribute("src");
+      if (lastFocusedElement) lastFocusedElement.focus();
+    });
+    document.addEventListener("keydown", event => {
+      if (!lightbox.open) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        lightbox.close();
+        return;
+      }
+      if (event.key === "ArrowLeft") showPhoto(activePhotoIndex - 1);
+      if (event.key === "ArrowRight") showPhoto(activePhotoIndex + 1);
+    });
+  </script>
+</body>
+</html>

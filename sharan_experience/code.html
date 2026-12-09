@@ -1,0 +1,1328 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharan Tej — Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'carbon-black': '#101214',
+        'deep-midnight': '#111C2B',
+        'warm-white': '#F1F0EB',
+        'steel-grey': '#777D86',
+        'electric-blue': '#315CBB',
+        'primary-70': '#89A9FF',
+        'light-primary': '#315CBB',
+        'light-on-primary': '#F1F0EB',
+        'light-surface': '#F1F0EB',
+        'light-surface-container': '#E2E2E5',
+        'light-on-surface': '#101214',
+        'light-on-surface-variant': '#454749',
+        'light-outline': '#777D86',
+        'dark-primary': '#315CBB',
+        'dark-on-primary': '#F1F0EB',
+        'dark-surface': '#101214',
+        'dark-surface-container': '#111C2B',
+        'dark-on-surface': '#F1F0EB',
+        'dark-on-surface-variant': '#AAABAE',
+        'dark-outline': '#454749',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '24px',
+        'xl': '48px',
+        'section': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['180px', { lineHeight: '162px', letterSpacing: '-3px', fontWeight: '400' }],
+        'display-hero-mobile': ['32px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-xl': ['120px', { lineHeight: '108px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['72px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['48px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --lx: 65%; --ly: 35%; --lintensity: 0.22; }
+    .text-outline-warm { -webkit-text-stroke: 1.5px #F1F0EB; color: transparent; }
+    .text-outline-dark { -webkit-text-stroke: 1.5px #101214; color: transparent; }
+    .film-grain { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); }
+    .spatial-stage { perspective: 1200px; transform-style: preserve-3d; }
+    .spatial-layer { transform-style: preserve-3d; will-change: transform; }
+    .dynamic-light {
+      background: radial-gradient(640px circle at var(--lx) var(--ly), rgba(49, 92, 187, var(--lintensity)), rgba(17, 28, 43, 0.14) 45%, transparent 75%);
+    }
+    .card-3d { transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease; transform-style: preserve-3d; }
+    .card-3d:hover { transform: translateZ(18px) rotateX(2deg) rotateY(-2deg); }
+
+    /* Kinetic Typography */
+    @keyframes kineticCharIn {
+      from { opacity: 0; transform: translateY(28px) rotateX(25deg); }
+      to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+    }
+    @keyframes kineticSlideIn {
+      from { opacity: 0; transform: translateX(-24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .kinetic-char { display: inline-block; }
+    .kinetic-active .kinetic-char { animation: kineticCharIn 650ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .kinetic-active.kinetic-slide, .kinetic-active .kinetic-slide { animation: kineticSlideIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .spatial-layer, .card-3d:hover { transform: none !important; }
+      .kinetic-char, .kinetic-slide { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+
+    :root {
+      --scroll-progress: 0%;
+      --header-height: 76px;
+      scroll-padding-top: var(--header-height);
+    }
+
+    body { background: #080a0f; }
+    #hero { min-height: 100svh; }
+    #contact { min-height: 85svh; }
+    main { isolation: isolate; }
+    header { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    header nav { max-width: min(70vw, 780px); overflow-x: auto; scrollbar-width: none; }
+    header nav.flex { gap: clamp(12px, 2.4vw, 32px); }
+    header nav::-webkit-scrollbar { display: none; }
+    header nav a[aria-current="location"] { color: #F1F0EB; border-color: #315CBB; }
+    header nav a { transition: color 180ms ease, border-color 180ms ease; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #89A9FF; outline-offset: 4px; }
+    #hero .text-display-hero { font-size: clamp(5rem, 19vw, 11.25rem); line-height: .9; letter-spacing: -.04em; }
+    .text-display-xl { font-size: clamp(3.2rem, 10vw, 7.5rem); line-height: .92; }
+    .kinetic-reveal h2.text-display-xl { font-size: clamp(2.5rem, 8vw, 7.5rem); line-height: .92; }
+    .scroll-progress {
+      position: fixed;
+      z-index: 60;
+      top: 0;
+      left: 0;
+      width: var(--scroll-progress);
+      height: 2px;
+      background: linear-gradient(90deg, #89A9FF, #e8f0ff);
+      box-shadow: 0 0 16px rgba(137, 169, 255, .8);
+      pointer-events: none;
+      transition: width 80ms linear;
+    }
+    .scroll-marker {
+      position: fixed;
+      z-index: 45;
+      top: 50%;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #AAABAE;
+      font: 10px/1 "JetBrains Mono", monospace;
+      letter-spacing: .14em;
+      writing-mode: vertical-rl;
+      transform: translateY(-50%);
+    }
+    .scroll-marker-track {
+      position: relative;
+      width: 1px;
+      height: 72px;
+      background: rgba(170, 171, 174, .35);
+    }
+    .scroll-marker-track::after {
+      position: absolute;
+      top: var(--scroll-progress);
+      left: -2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      content: "";
+      background: #89A9FF;
+      box-shadow: 0 0 12px rgba(137, 169, 255, .9);
+      transform: translateY(-50%);
+    }
+    #architecture-grid, #viewfinder-overlay, #floating-geometry {
+      transition: opacity 700ms ease;
+    }
+    body.is-beyond-hero #architecture-grid { opacity: .04; }
+    body.is-beyond-hero #viewfinder-overlay { opacity: 0; }
+    body.is-beyond-hero #floating-geometry { opacity: .08; }
+    .kinetic-reveal { position: relative; }
+    .kinetic-reveal::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(137, 169, 255, .8), transparent);
+      transform: scaleX(.15);
+      opacity: .35;
+      transform-origin: center;
+      transition: transform 1100ms cubic-bezier(.16, 1, .3, 1), opacity 700ms ease;
+    }
+    .kinetic-reveal.kinetic-active::before { transform: scaleX(1); opacity: .8; }
+    .kinetic-active .kinetic-char { animation-duration: 800ms; }
+    .chamber-3d {
+      isolation: isolate;
+      background-image: radial-gradient(ellipse at 75% 36%, rgba(49, 92, 187, .17), transparent 38%), linear-gradient(120deg, rgba(8, 10, 15, .95), rgba(17, 28, 43, .84));
+      box-shadow: 0 0 0 transparent;
+      transition: box-shadow 700ms ease, background-color 700ms ease, transform 700ms cubic-bezier(.16, 1, .3, 1);
+    }
+    .chamber-3d.kinetic-active { transform: translateY(0); }
+    .chamber-3d:not(.kinetic-active) { transform: translateY(20px); }
+    .chamber-3d::after {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(115deg, rgba(137, 169, 255, .08), transparent 40%, rgba(137, 169, 255, .025));
+      opacity: 0;
+      transition: opacity 700ms ease;
+    }
+    .chamber-3d:hover::after { opacity: 1; }
+    .card-3d {
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition: transform 500ms cubic-bezier(.16, 1, .3, 1), border-color 300ms ease, box-shadow 500ms ease;
+      will-change: transform;
+    }
+    .card-3d:hover {
+      transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-5px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .24), 0 0 32px rgba(49, 92, 187, .12);
+    }
+    .gal-item {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background-color: #111c2b;
+      background-image: radial-gradient(ellipse at 75% 20%, rgba(95, 133, 216, .32), transparent 42%), linear-gradient(145deg, #17253b, #090c12 72%);
+    }
+    .gallery-photo {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .68;
+      transform: scale(1.015);
+      transition: opacity 700ms ease, transform 1100ms cubic-bezier(.16, 1, .3, 1);
+    }
+    .gal-item:hover .gallery-photo { opacity: .9; transform: scale(1.07); }
+    .gal-item > span { position: relative; z-index: 2; }
+    .gal-item::before {
+      position: absolute;
+      z-index: -1;
+      inset: 12%;
+      border: 1px solid rgba(137, 169, 255, .25);
+      content: "";
+      transform: rotate(-12deg) scale(.8);
+      transition: transform 900ms cubic-bezier(.16, 1, .3, 1), border-color 600ms ease;
+    }
+    .gal-item::after {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: 34%;
+      aspect-ratio: 1;
+      border: 1px dashed rgba(137, 169, 255, .35);
+      border-radius: 50%;
+      content: "";
+      transform: translate(-50%, -50%);
+      transition: transform 900ms cubic-bezier(.16, 1, .3, 1), border-color 600ms ease;
+    }
+    .gal-item:hover::before { transform: rotate(0) scale(1.05); border-color: rgba(137, 169, 255, .65); }
+    .gal-item:hover::after { transform: translate(-50%, -50%) scale(1.6); border-color: rgba(137, 169, 255, .65); }
+    .timeline-panel { transition: opacity 220ms ease, transform 220ms ease; }
+    .timeline-panel.is-transitioning { opacity: 0; transform: translateY(12px); }
+    #hero-bg-plane {
+      background: radial-gradient(ellipse at 74% 44%, rgba(49, 92, 187, .27), transparent 34%), radial-gradient(ellipse at 68% 48%, rgba(137, 169, 255, .1), transparent 53%), linear-gradient(120deg, #080a0f 18%, #101827 62%, #080a0f);
+    }
+    #hero-bg-plane::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(8, 10, 15, .95), rgba(8, 10, 15, .48) 54%, rgba(8, 10, 15, .08)), linear-gradient(0deg, #080a0f, transparent 30%);
+    }
+    img:not([src]), img[data-image-failed] { display: none; }
+    #work article .relative.border.border-dark-outline.bg-deep-midnight.overflow-hidden {
+      background-image: radial-gradient(ellipse at 70% 42%, rgba(83, 117, 184, .34), transparent 42%), linear-gradient(135deg, #17253b, #090c12 72%);
+    }
+    #milestone-panel > div:last-child > div {
+      background-image: radial-gradient(ellipse at 65% 42%, rgba(83, 117, 184, .3), transparent 42%), linear-gradient(135deg, #17253b, #090c12 72%);
+    }
+    #about > .grid > div:first-child > div:last-child {
+      background-image: radial-gradient(ellipse at 65% 42%, rgba(83, 117, 184, .3), transparent 42%), linear-gradient(135deg, #17253b, #090c12 72%);
+    }
+    img[data-image-failed] { display: none; }
+    #lightbox:not(.hidden) { animation: lightboxIn 400ms cubic-bezier(.16, 1, .3, 1) both; }
+    #lightbox .lightbox-stage {
+      position: relative;
+      overflow: hidden;
+      height: min(65vh, 665px);
+      min-height: 280px;
+      background: radial-gradient(ellipse at 50% 40%, rgba(49, 92, 187, .34), transparent 46%), linear-gradient(145deg, #17253b, #080a0f 72%);
+    }
+    #lightbox .lightbox-stage::before,
+    #lightbox .lightbox-stage::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(52vw, 430px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(137, 169, 255, .45);
+      border-radius: 50%;
+      content: "";
+      transform: translate(-50%, -50%);
+      transition: transform 650ms cubic-bezier(.16, 1, .3, 1);
+    }
+    #lightbox .lightbox-stage::after { width: min(37vw, 300px); border-style: dashed; }
+    #lb-image {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 1;
+      transition: opacity 280ms ease, transform 700ms cubic-bezier(.16, 1, .3, 1);
+    }
+    #lightbox.is-changing #lb-image { opacity: 0; transform: scale(.97); }
+    #lightbox[data-frame="1"] .lightbox-stage { background: radial-gradient(ellipse at 75% 55%, rgba(76, 110, 180, .38), transparent 42%), linear-gradient(35deg, #0b111c, #1a2a3d 58%, #080a0f); }
+    #lightbox[data-frame="2"] .lightbox-stage { background: radial-gradient(ellipse at 45% 45%, rgba(74, 128, 119, .34), transparent 43%), linear-gradient(145deg, #0b1617, #111c2b 68%, #080a0f); }
+    #lightbox[data-frame="3"] .lightbox-stage { background: radial-gradient(ellipse at 55% 40%, rgba(155, 94, 114, .3), transparent 45%), linear-gradient(145deg, #21121e, #11101a 68%, #080a0f); }
+    #lightbox.is-next .lightbox-stage::before { transform: translate(-50%, -50%) rotate(35deg) scale(1.12); }
+    #lightbox.is-next .lightbox-stage::after { transform: translate(-50%, -50%) rotate(-24deg) scale(.82); }
+    #lightbox.is-prev .lightbox-stage::before { transform: translate(-50%, -50%) rotate(-35deg) scale(.88); }
+    #lightbox.is-prev .lightbox-stage::after { transform: translate(-50%, -50%) rotate(24deg) scale(1.14); }
+    @keyframes lightboxIn {
+      from { opacity: 0; clip-path: inset(0 0 100%); }
+      to { opacity: 1; clip-path: inset(0); }
+    }
+    @media (max-width: 767px) {
+      :root { --header-height: 64px; }
+      .px-page-margin { padding-left: 20px; padding-right: 20px; }
+      .py-section { padding-top: 72px; padding-bottom: 72px; }
+      header nav { flex: 1; min-width: 0; justify-content: flex-start; gap: 12px; max-width: calc(100vw - 76px); }
+      header nav a { flex-shrink: 0; font-size: 10px; }
+      .kinetic-reveal h2.text-display-xl { font-size: clamp(2.1rem, 8vw, 3.8rem); line-height: .95; }
+      .text-display-lg { font-size: clamp(2rem, 8vw, 3.6rem); line-height: .98; letter-spacing: -.03em; }
+      .text-headline-lg { font-size: clamp(1.5rem, 6vw, 2.4rem); line-height: 1.05; }
+      .text-headline-md { font-size: clamp(1.25rem, 5vw, 2rem); line-height: 1.05; }
+      #hero { min-height: max(760px, 100svh); }
+      #hero-bg-plane::after { background: linear-gradient(90deg, rgba(8, 10, 15, .88), rgba(8, 10, 15, .2)), linear-gradient(0deg, #080a0f, transparent 45%); }
+      .spatial-stage > svg { opacity: .14; }
+      .chamber-3d { position: relative; top: auto; min-height: 0; }
+      .chamber-3d .parallax-img { opacity: .16; }
+      .card-3d { transform: none; }
+      .card-3d:hover { transform: translateY(-3px); }
+      #lightbox { padding: 20px; }
+      .scroll-marker { right: 8px; font-size: 8px; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor { display: none; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button { cursor: none; }
+      .custom-cursor {
+        position: fixed;
+        z-index: 80;
+        top: 0;
+        left: 0;
+        width: 10px;
+        height: 10px;
+        border: 1px solid #89A9FF;
+        border-radius: 50%;
+        background: rgba(137, 169, 255, .35);
+        box-shadow: 0 0 16px rgba(137, 169, 255, .48);
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+        transition: width 180ms ease, height 180ms ease, background 180ms ease, opacity 180ms ease;
+      }
+      .custom-cursor.is-visible { opacity: 1; }
+      .custom-cursor.is-hovering { width: 34px; height: 34px; background: rgba(137, 169, 255, .12); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-progress, .kinetic-reveal::before, .chamber-3d, .chamber-3d::after, .gal-item::before, .gal-item::after, .gallery-photo, #lb-image { transition: none !important; }
+      #lightbox:not(.hidden) { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-carbon-black text-warm-white font-body antialiased selection:bg-electric-blue selection:text-warm-white overflow-x-hidden">
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="scroll-marker" aria-hidden="true"><span>SCROLL</span><span class="scroll-marker-track"></span></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <!-- Dynamic Shifting Lighting Rig -->
+  <div id="dynamic-light" class="fixed inset-0 pointer-events-none z-30 dynamic-light" aria-hidden="true"></div>
+
+  <!-- Subtle Film Grain Overlay -->
+  <div class="fixed inset-0 pointer-events-none z-50 film-grain" aria-hidden="true"></div>
+
+  <!-- Precision 4-Column Architectural Grid Lines -->
+  <div id="architecture-grid" class="fixed inset-0 pointer-events-none z-10 grid grid-cols-4 px-page-margin opacity-20" aria-hidden="true">
+    <div class="border-l border-dark-outline h-full"></div>
+    <div class="border-l border-dark-outline h-full"></div>
+    <div class="border-l border-dark-outline h-full"></div>
+    <div class="border-l border-r border-dark-outline h-full"></div>
+  </div>
+
+  <!-- Camera Viewfinder & Exposure Indicator Overlay -->
+  <div id="viewfinder-overlay" class="fixed inset-0 pointer-events-none z-30 px-page-margin py-20 flex flex-col justify-between" aria-hidden="true">
+    <div class="flex items-start justify-between">
+      <div class="w-5 h-5 border-t border-l border-electric-blue"></div>
+      <div class="flex items-center gap-md font-label text-label-mono text-dark-on-surface-variant">
+        <span class="w-1.5 h-1.5 bg-electric-blue inline-block"></span>
+        <span>24FPS // 1/50S // ISO 400</span>
+      </div>
+      <div class="w-5 h-5 border-t border-r border-electric-blue"></div>
+    </div>
+    <div class="flex items-end justify-between">
+      <div class="w-5 h-5 border-b border-l border-electric-blue"></div>
+      <div id="ev-meter" class="flex items-center gap-md font-label text-label-mono text-dark-on-surface-variant bg-carbon-black/80 px-md py-xs border border-dark-outline">
+        <span>EV</span>
+        <span class="ev-tick text-dark-on-surface-variant">-2</span>
+        <span class="ev-tick text-dark-on-surface-variant">-1</span>
+        <span class="ev-tick text-primary-70 border-b border-electric-blue">0</span>
+        <span class="ev-tick text-dark-on-surface-variant">+1</span>
+        <span class="ev-tick text-dark-on-surface-variant">+2</span>
+      </div>
+      <div class="w-5 h-5 border-b border-r border-electric-blue"></div>
+    </div>
+  </div>
+
+  <!-- Scroll-Reactive Floating Architectural Geometry Layer -->
+  <div id="floating-geometry" class="fixed inset-0 pointer-events-none z-20 overflow-hidden spatial-stage" aria-hidden="true">
+    <!-- Floating Wireframe Portal Ring -->
+    <svg id="geo-ring" class="spatial-layer absolute -right-24 top-24 w-[520px] h-[520px] opacity-30 text-electric-blue" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="4 6"></circle>
+      <circle cx="100" cy="100" r="64"></circle>
+      <line x1="100" y1="0" x2="100" y2="200" stroke-opacity="0.35"></line>
+      <line x1="0" y1="100" x2="200" y2="100" stroke-opacity="0.35"></line>
+    </svg>
+
+    <!-- Floating Wireframe Coordinate Plane -->
+    <svg id="geo-frame" class="spatial-layer absolute left-8 bottom-24 w-64 h-64 opacity-25 text-warm-white" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="0.7">
+      <rect x="10" y="10" width="100" height="100"></rect>
+      <rect x="26" y="26" width="68" height="68" stroke="#315CBB"></rect>
+      <line x1="10" y1="10" x2="26" y2="26" stroke-opacity="0.5"></line>
+      <line x1="110" y1="10" x2="94" y2="26" stroke-opacity="0.5"></line>
+      <line x1="10" y1="110" x2="26" y2="94" stroke-opacity="0.5"></line>
+      <line x1="110" y1="110" x2="94" y2="94" stroke-opacity="0.5"></line>
+    </svg>
+
+    <!-- Floating Technical Axis Plane -->
+    <svg id="geo-axis" class="spatial-layer absolute left-1/2 top-1/3 w-72 h-72 opacity-20 text-primary-70" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.5">
+      <polygon points="50,6 94,50 50,94 6,50"></polygon>
+      <circle cx="50" cy="50" r="18"></circle>
+    </svg>
+  </div>
+
+  <!-- Slim Fixed Top Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-page-margin py-lg flex items-center justify-between border-b border-dark-outline bg-carbon-black/95">
+    <a href="#hero" class="font-display text-headline-md text-warm-white tracking-tight">ST</a>
+    <nav aria-label="Primary" class="flex items-center gap-xl font-label text-label-mono uppercase">
+      <a href="#hubs" aria-current="location" class="pb-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-warm-white">HUBS</a>
+      <a href="#work" class="pb-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-warm-white">WORK</a>
+      <a href="#journey" class="pb-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-warm-white">JOURNEY</a>
+      <a href="#photography" class="pb-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-warm-white">GALLERY</a>
+      <a href="#about" class="pb-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-warm-white">ABOUT</a>
+      <a href="#contact" class="pb-xs border-b-2 border-transparent text-dark-on-surface-variant hover:text-warm-white">CONTACT</a>
+    </nav>
+    <div class="flex items-center gap-md">
+      <span id="depth-meter" class="font-label text-label-mono text-primary-70 uppercase hidden lg:inline">Z // 0000M</span>
+    </div>
+  </header>
+
+  <main class="min-h-[1024px] spatial-stage" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ==========================================
+         01 // 3D MULTI-PLANE PARALLAX HERO
+         ========================================== -->
+    <section id="hero" class="relative min-h-[1024px] bg-carbon-black flex flex-col justify-between px-page-margin pt-24 pb-lg overflow-hidden border-b border-dark-outline spatial-stage" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Deep Background Plane -->
+      <div id="hero-bg-plane" class="spatial-layer absolute inset-0 z-0 overflow-hidden">
+        <img data-photo="hero" alt="Sunrise over a mountain town" class="w-full h-full object-cover object-center opacity-85">
+        <div class="absolute inset-0 bg-carbon-black/40"></div>
+      </div>
+
+      <!-- Midground Celestial Portal Arc -->
+      <div id="hero-portal-plane" class="spatial-layer absolute inset-0 z-0 pointer-events-none flex items-center justify-end pr-xl" aria-hidden="true">
+        <svg class="w-[620px] h-[620px] text-electric-blue opacity-45" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8">
+          <circle cx="100" cy="100" r="90"></circle>
+          <circle cx="100" cy="100" r="72" stroke-dasharray="2 4" stroke-opacity="0.6"></circle>
+        </svg>
+      </div>
+
+      <!-- Corner Crosshairs -->
+      <span class="absolute top-20 left-page-margin font-label text-label-mono text-dark-on-surface-variant z-10" aria-hidden="true">+</span>
+      <span class="absolute top-20 right-page-margin font-label text-label-mono text-dark-on-surface-variant z-10" aria-hidden="true">+</span>
+      <span class="absolute bottom-lg left-page-margin font-label text-label-mono text-dark-on-surface-variant z-10" aria-hidden="true">+</span>
+      <span class="absolute bottom-lg right-page-margin font-label text-label-mono text-dark-on-surface-variant z-10" aria-hidden="true">+</span>
+
+      <!-- Foreground Typography Plane -->
+      <div id="hero-fg-plane" class="spatial-layer relative z-10 my-auto pt-xl kinetic-active">
+        <h1 class="kinetic-letters font-display text-display-hero text-warm-white uppercase select-none">SHARAN</h1>
+        <div class="kinetic-letters font-display text-display-hero text-outline-warm uppercase select-none -mt-md">TEJ</div>
+        <p class="kinetic-slide font-label text-label-mono text-primary-70 uppercase mt-lg">ENGINEER BY DEGREE. STORYTELLER BY PASSION. PYTHON, PIXELS &amp; PURPOSE.</p>
+        <p class="kinetic-slide font-body text-body-md text-warm-white mt-md max-w-[54ch]">
+          A multidisciplinary creative exploring the intersection of technology, marketing, leadership and visual storytelling.
+        </p>
+      </div>
+
+      <div class="relative z-10 flex items-end justify-between pb-sm">
+        <a href="#hubs" class="flex flex-col items-start gap-md pl-lg group">
+          <span class="font-label text-label-mono text-warm-white uppercase group-hover:text-primary-70 transition-colors">SCROLL TO ENTER SPACE</span>
+          <div class="w-px h-[60px] bg-electric-blue" aria-hidden="true"></div>
+        </a>
+        <div class="text-right pr-lg flex flex-col gap-xs">
+          <span class="font-label text-label-mono text-dark-on-surface-variant uppercase">12.9716 N   77.5946 E</span>
+          <span class="font-label text-label-mono text-warm-white uppercase">THE SHARAN EXPERIENCE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         02 // 3D INTERCONNECTED CREATIVE DIMENSIONS
+         ========================================== -->
+    <section id="hubs" class="relative bg-carbon-black border-b border-dark-outline spatial-stage">
+      <div class="kinetic-reveal px-page-margin py-section border-b border-dark-outline bg-carbon-black">
+        <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase block mb-sm">SPATIAL CHAMBERS // 01–04</span>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-lg">
+          <h2 class="kinetic-letters font-display text-display-xl text-warm-white uppercase">
+            WHAT I DO
+          </h2>
+          <div class="flex flex-wrap items-center gap-md font-label text-label-mono uppercase border-t border-dark-outline pt-md" aria-label="Ways to work with Sharan">
+            <a href="#contact" class="text-warm-white hover:text-primary-70">LOOKING TO HIRE SHARAN?</a>
+            <span class="text-dark-on-surface-variant">/</span>
+            <a href="#contact" class="text-warm-white hover:text-primary-70">HAVE A PROJECT? LET&#39;S WORK TOGETHER.</a>
+            <span class="text-dark-on-surface-variant">/</span>
+            <a href="#photography" class="text-warm-white hover:text-primary-70">VIEW PHOTOS</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chamber 01: Technology -->
+      <article class="kinetic-reveal chamber-3d relative z-10 min-h-[560px] bg-carbon-black border-b border-dark-outline px-page-margin py-xl flex flex-col justify-between overflow-hidden">
+        <img data-photo="technology" alt="Technology and engineering work" class="parallax-img spatial-layer absolute inset-0 w-full h-full object-cover opacity-35 scale-110">
+        <div class="absolute inset-0 bg-carbon-black/65"></div>
+        <div class="relative z-10 flex items-center justify-between border-b border-dark-outline pb-md">
+          <span class="font-display text-display-lg text-outline-warm">01</span>
+          <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase">CHAMBER 01 // TECHNOLOGY</span>
+        </div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-xl items-end my-auto py-lg">
+          <div class="lg:col-span-6">
+            <h3 class="kinetic-letters font-display text-display-lg text-warm-white uppercase pb-sm border-b-2 border-electric-blue inline-block mb-md">TECHNOLOGY</h3>
+            <p class="kinetic-slide font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+              Information Science Engineering, frontend web architecture, BlockMedChain decentralized medical record exploration, and drone simulation research.
+            </p>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-md spatial-stage">
+            <div class="card-3d border border-dark-outline hover:border-electric-blue bg-deep-midnight p-lg">
+              <span class="font-label text-label-mono text-primary-70 block mb-xs">ENGINEERING RESEARCH</span>
+              <span class="font-display text-headline-md text-warm-white block mb-xs">BLOCKMEDCHAIN</span>
+              <span class="font-label text-label-mono text-dark-on-surface-variant">DECENTRALIZED HEALTH RECORDS</span>
+            </div>
+            <div class="card-3d border border-dark-outline hover:border-electric-blue bg-deep-midnight p-lg flex items-center justify-center text-center">
+              <span class="font-label text-label-mono text-dark-on-surface-variant">SYSTEMS + FRONTEND</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chamber 02: Marketing & Strategy -->
+      <article class="kinetic-reveal chamber-3d relative z-10 min-h-[560px] bg-deep-midnight border-b border-dark-outline px-page-margin py-xl flex flex-col justify-between overflow-hidden">
+        <img data-photo="marketing" alt="Creative campaign work" class="parallax-img spatial-layer absolute inset-0 w-full h-full object-cover opacity-35 scale-110">
+        <div class="absolute inset-0 bg-deep-midnight/75"></div>
+        <div class="relative z-10 flex items-center justify-between border-b border-dark-outline pb-md">
+          <span class="font-display text-display-lg text-outline-warm">02</span>
+          <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase">CHAMBER 02 // MARKETING &amp; STRATEGY</span>
+        </div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-xl items-end my-auto py-lg">
+          <div class="lg:col-span-6">
+            <h3 class="kinetic-letters font-display text-display-lg text-warm-white uppercase pb-sm border-b-2 border-electric-blue inline-block mb-md">MARKETING &amp; STRATEGY</h3>
+            <p class="kinetic-slide font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+              Social media strategy, campaign planning, content creation, and brand communication structured like a creative studio archive.
+            </p>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-md spatial-stage">
+            <div class="card-3d border border-dark-outline hover:border-electric-blue bg-carbon-black p-lg">
+              <span class="font-label text-label-mono text-primary-70 block mb-xs">CAMPAIGN PRACTICE</span>
+              <span class="font-display text-headline-md text-warm-white block mb-xs">DIGITAL CAMPAIGNS</span>
+              <span class="font-label text-label-mono text-dark-on-surface-variant">CONTENT + BRAND STRATEGY</span>
+            </div>
+            <div class="card-3d border border-dark-outline hover:border-electric-blue bg-carbon-black p-lg flex items-center justify-center text-center">
+              <span class="font-label text-label-mono text-dark-on-surface-variant">STORY / REACH / COMMUNITY</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chamber 03: Leadership & Events -->
+      <article class="kinetic-reveal chamber-3d relative z-10 min-h-[560px] bg-carbon-black border-b border-dark-outline px-page-margin py-xl flex flex-col justify-between overflow-hidden">
+        <img data-photo="leadership" alt="Live event production" class="parallax-img spatial-layer absolute inset-0 w-full h-full object-cover opacity-45 scale-110">
+        <div class="absolute inset-0 bg-carbon-black/60"></div>
+        <div class="relative z-10 flex items-center justify-between border-b border-dark-outline pb-md">
+          <span class="font-display text-display-lg text-outline-warm">03</span>
+          <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase">CHAMBER 03 // LEADERSHIP &amp; EVENTS</span>
+        </div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-xl items-end my-auto py-lg">
+          <div class="lg:col-span-6">
+            <h3 class="kinetic-letters font-display text-display-lg text-warm-white uppercase pb-sm border-b-2 border-electric-blue inline-block mb-md">LEADERSHIP &amp; EVENTS</h3>
+            <p class="kinetic-slide font-body text-body-lg text-warm-white max-w-prose">
+              Led 48-hour hackathon operations and TEDxCITBengaluru media teams; coordinated photography workshops and multi-team live event coverage.
+            </p>
+            <div class="mt-lg border-t border-dark-outline pt-md">
+              <span class="font-label text-label-mono text-primary-70 uppercase">LEADERSHIP STRENGTHS</span>
+              <ul class="mt-sm grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <li class="border-l-2 border-electric-blue pl-sm font-label text-label-mono text-warm-white uppercase">Cross-team coordination</li>
+                <li class="border-l-2 border-electric-blue pl-sm font-label text-label-mono text-warm-white uppercase">Event operations</li>
+                <li class="border-l-2 border-electric-blue pl-sm font-label text-label-mono text-warm-white uppercase">Media team leadership</li>
+                <li class="border-l-2 border-electric-blue pl-sm font-label text-label-mono text-warm-white uppercase">Workshop facilitation</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-md spatial-stage">
+            <div class="card-3d border border-dark-outline hover:border-electric-blue bg-deep-midnight p-lg">
+              <span class="font-label text-label-mono text-primary-70 block mb-xs">48-HOUR HACKATHON</span>
+              <span class="font-display text-headline-md text-warm-white block mb-xs">AD ASTRA 48-HR</span>
+              <span class="font-label text-label-mono text-dark-on-surface-variant">EVENT LEADERSHIP</span>
+            </div>
+            <div class="card-3d border border-dark-outline hover:border-electric-blue bg-deep-midnight p-lg">
+              <span class="font-label text-label-mono text-primary-70 block mb-xs">MEDIA LEAD</span>
+              <span class="font-display text-headline-md text-warm-white block mb-xs">TEDxCITBENGALURU</span>
+              <span class="font-label text-label-mono text-dark-on-surface-variant">STAGE &amp; VISUALS</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chamber 04: Visual Storytelling -->
+      <article class="kinetic-reveal chamber-3d relative z-10 min-h-[560px] bg-deep-midnight border-b border-dark-outline px-page-margin py-xl flex flex-col justify-between overflow-hidden">
+        <img data-photo="visualStorytelling" alt="Cinematography and visual storytelling" class="parallax-img spatial-layer absolute inset-0 w-full h-full object-cover opacity-45 scale-110">
+        <div class="absolute inset-0 bg-deep-midnight/65"></div>
+        <div class="relative z-10 flex items-center justify-between border-b border-dark-outline pb-md">
+          <span class="font-display text-display-lg text-outline-warm">04</span>
+          <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase">CHAMBER 04 // VISUAL STORYTELLING</span>
+        </div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-xl items-end my-auto py-lg">
+          <div class="lg:col-span-6">
+            <h3 class="kinetic-letters font-display text-display-lg text-warm-white uppercase pb-sm border-b-2 border-electric-blue inline-block mb-md">VISUAL STORYTELLING</h3>
+            <p class="kinetic-slide font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+              Wildlife, live events, portraits, travel, and cinematography—observed with patience and shaped into honest visual stories.
+            </p>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-md spatial-stage">
+            <div class="card-3d border border-dark-outline hover:border-electric-blue bg-carbon-black p-lg">
+              <span class="font-label text-label-mono text-primary-70 block mb-xs">FIRST INTERNATIONAL WIN // 2023</span>
+              <span class="font-display text-headline-md text-warm-white block mb-xs">FILM AWARD</span>
+              <span class="font-label text-label-mono text-dark-on-surface-variant">AWARD-WINNING FILM</span>
+            </div>
+            <div class="card-3d border border-dark-outline hover:border-electric-blue bg-carbon-black p-lg flex items-center justify-center text-center">
+              <span class="font-label text-label-mono text-dark-on-surface-variant">VISUAL STUDY</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==========================================
+         03 // INLINE CASE STUDIES (3D DEPTH CARDS)
+         ========================================== -->
+    <section id="work" class="kinetic-reveal bg-carbon-black px-page-margin py-section border-b border-dark-outline spatial-stage">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg pb-lg border-b border-dark-outline mb-xl">
+        <div>
+          <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase block mb-sm">03 // SELECTED WORK &amp; CASE STUDIES</span>
+          <h2 class="kinetic-letters font-display text-display-xl text-warm-white uppercase">FEATURED ARCHIVE</h2>
+        </div>
+        <span class="kinetic-slide font-label text-label-mono text-dark-on-surface-variant uppercase">INLINE DOCUMENTARY BRIEFS</span>
+      </div>
+
+      <!-- Featured Case Study: Ad Astra -->
+      <article class="grid grid-cols-1 lg:grid-cols-12 gap-xl pb-xl border-b border-dark-outline mb-xl">
+        <div class="lg:col-span-7 flex flex-col gap-md">
+          <div class="relative border border-dark-outline bg-deep-midnight overflow-hidden">
+            <img data-photo="adAstra" alt="Ad Astra 48-Hour Hackathon floor" class="parallax-img spatial-layer w-full h-[380px] object-cover opacity-85 scale-105">
+            <span class="absolute top-3 left-3 w-3 h-3 border-t border-l border-electric-blue pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute top-3 right-3 w-3 h-3 border-t border-r border-electric-blue pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute bottom-3 left-3 w-3 h-3 border-b border-l border-electric-blue pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-electric-blue pointer-events-none" aria-hidden="true"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-md">
+            <div class="card-3d relative h-44 border border-dark-outline bg-deep-midnight overflow-hidden flex items-center justify-center p-md">
+              <img src="photo_74_2026-12-09_13-27-35.jpg" alt="Team gathered at an event" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-45">
+              <span class="absolute inset-0 bg-carbon-black/35" aria-hidden="true"></span>
+              <span class="relative z-10 font-label text-label-mono text-warm-white text-center">EVENT OPERATIONS</span>
+            </div>
+            <div class="card-3d relative h-44 border border-dark-outline bg-deep-midnight overflow-hidden flex items-center justify-center p-md">
+              <img src="photo_54_2026-12-09_13-27-35.jpg" alt="Media crew documenting a live event" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-45">
+              <span class="absolute inset-0 bg-carbon-black/35" aria-hidden="true"></span>
+              <span class="relative z-10 font-label text-label-mono text-warm-white text-center">LIVE MEDIA COVERAGE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-between gap-lg">
+          <div>
+            <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase block mb-sm">FEATURED / 48-HOUR HACKATHON</span>
+            <h3 class="kinetic-letters font-display text-display-lg text-warm-white uppercase mb-md">AD ASTRA</h3>
+            <p class="kinetic-slide font-body text-body-md text-dark-on-surface-variant mb-lg">
+              Full-scale leadership and continuous multi-team execution across 48 hours—coordinating operations, live media coverage, and participant logistics under pressure.
+            </p>
+            <dl class="border-t border-dark-outline divide-y divide-dark-outline">
+              <div class="py-md flex justify-between gap-md">
+                <dt class="font-label text-label-mono text-dark-on-surface-variant uppercase">ROLE</dt>
+                <dd class="font-body text-body-md text-warm-white">Event leadership</dd>
+              </div>
+              <div class="py-md flex justify-between gap-md">
+                <dt class="font-label text-label-mono text-dark-on-surface-variant uppercase">YEAR</dt>
+                <dd class="font-body text-body-md text-warm-white">Not listed</dd>
+              </div>
+              <div class="py-md flex justify-between gap-md">
+                <dt class="font-label text-label-mono text-dark-on-surface-variant uppercase">OUTCOME</dt>
+                <dd class="font-body text-body-md text-warm-white">Multi-team execution</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <!-- Inline Case Study Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+        <article class="card-3d p-lg border border-dark-outline bg-deep-midnight flex flex-col justify-between gap-md">
+          <div class="relative h-36 border border-dark-outline bg-carbon-black overflow-hidden flex items-center justify-center">
+            <img src="photo_55_2026-12-09_13-27-35.jpg" alt="TEDx event team on stage" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <span class="absolute inset-0 bg-carbon-black/30" aria-hidden="true"></span>
+            <span class="relative z-10 font-label text-label-mono text-warm-white text-center">STAGE DOCUMENTATION</span>
+          </div>
+          <div>
+            <span class="font-label text-label-mono text-primary-70 block mb-xs">MEDIA LEAD</span>
+            <h3 class="font-display text-headline-md text-warm-white uppercase mb-xs">TEDxCITBengaluru</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">Stage documentation and speaker visual identity.</p>
+          </div>
+        </article>
+
+        <article class="card-3d p-lg border border-dark-outline bg-deep-midnight flex flex-col justify-between gap-md">
+          <div class="relative h-36 border border-dark-outline bg-carbon-black overflow-hidden flex items-center justify-center">
+            <img src="photo_85_2026-12-09_13-27-35.jpg" alt="Crew filming a live event" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <span class="absolute inset-0 bg-carbon-black/30" aria-hidden="true"></span>
+            <span class="relative z-10 font-label text-label-mono text-warm-white text-center">24-HOUR DOCUMENTARY SHOOT</span>
+          </div>
+          <div>
+            <span class="font-label text-label-mono text-primary-70 block mb-xs">24-HOUR SHOOT</span>
+            <h3 class="font-display text-headline-md text-warm-white uppercase mb-xs">Kognivera</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">Continuous 24-hour hackathon documentary shoot.</p>
+          </div>
+        </article>
+
+        <article class="card-3d p-lg border border-dark-outline bg-deep-midnight flex flex-col justify-between gap-md">
+          <div class="relative h-36 border border-dark-outline bg-carbon-black overflow-hidden flex items-center justify-center">
+            <img src="photo_1_2026-12-09_13-27-42.jpg" alt="Photographer documenting a DevFest event" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <span class="absolute inset-0 bg-carbon-black/30" aria-hidden="true"></span>
+            <span class="relative z-10 font-label text-label-mono text-warm-white text-center">EVENT MEDIA</span>
+          </div>
+          <div>
+            <span class="font-label text-label-mono text-primary-70 block mb-xs">EVENT MEDIA // 2026</span>
+            <h3 class="font-display text-headline-md text-warm-white uppercase mb-xs">Google DevFest</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">Bengaluru 2026.</p>
+          </div>
+        </article>
+
+        <article class="card-3d p-lg border border-dark-outline bg-deep-midnight flex flex-col justify-between gap-md">
+          <div class="relative h-36 border border-dark-outline bg-carbon-black overflow-hidden flex items-center justify-center">
+            <img src="photo_63_2026-12-09_13-27-35.jpg" alt="Photographer covering an outdoor event" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <span class="absolute inset-0 bg-carbon-black/30" aria-hidden="true"></span>
+            <span class="relative z-10 font-label text-label-mono text-warm-white text-center">EVENT MEDIA</span>
+          </div>
+          <div>
+            <span class="font-label text-label-mono text-primary-70 block mb-xs">FLYCAMP</span>
+            <h3 class="font-display text-headline-md text-warm-white uppercase mb-xs">Tech Summit</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">Bengaluru Tech Summit media work with Flycamp.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         04 // THE JOURNEY — SPATIAL TIMELINE
+         ========================================== -->
+    <section id="journey" class="kinetic-reveal bg-deep-midnight px-page-margin py-section border-b border-dark-outline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-dark-outline pb-lg mb-xl gap-lg">
+        <div>
+          <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase block mb-sm">04 // CHRONOLOGY</span>
+          <h2 class="kinetic-letters font-display text-display-xl text-warm-white uppercase">THE JOURNEY</h2>
+        </div>
+        <div class="flex gap-xl font-label text-label-mono uppercase">
+          <span class="text-dark-on-surface-variant">I. OBSERVE</span>
+          <span class="text-dark-on-surface-variant">II. ORGANISE</span>
+          <span class="text-primary-70 border-b-2 border-electric-blue pb-xs">III. LEAD</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-md mb-xl">
+        <button type="button" data-ms="2019" aria-pressed="true" class="ms-btn text-left p-md border border-electric-blue bg-carbon-black">
+          <span class="font-display text-headline-md text-warm-white block">2019</span>
+          <span class="font-label text-label-mono text-primary-70 block mt-xs">PHOTOGRAPHY</span>
+        </button>
+        <button type="button" data-ms="2022" aria-pressed="false" class="ms-btn text-left p-md border border-dark-outline bg-carbon-black/60 hover:border-electric-blue">
+          <span class="font-display text-headline-md text-outline-warm block">2022</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant block mt-xs">DSLR CRAFT</span>
+        </button>
+        <button type="button" data-ms="2023" aria-pressed="false" class="ms-btn text-left p-md border border-dark-outline bg-carbon-black/60 hover:border-electric-blue">
+          <span class="font-display text-headline-md text-outline-warm block">2023</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant block mt-xs">FIRST INTERNATIONAL WIN</span>
+        </button>
+        <button type="button" data-ms="teams" aria-pressed="false" class="ms-btn text-left p-md border border-dark-outline bg-carbon-black/60 hover:border-electric-blue">
+          <span class="font-display text-headline-md text-outline-warm block">FIELDWORK</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant block mt-xs">MEDIA TEAMS</span>
+        </button>
+        <button type="button" data-ms="adastra" aria-pressed="false" class="ms-btn text-left p-md border border-dark-outline bg-carbon-black/60 hover:border-electric-blue">
+          <span class="font-display text-headline-md text-outline-warm block">LEADERSHIP</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant block mt-xs">AD ASTRA</span>
+        </button>
+        <button type="button" data-ms="tedx" aria-pressed="false" class="ms-btn text-left p-md border border-dark-outline bg-carbon-black/60 hover:border-electric-blue">
+          <span class="font-display text-headline-md text-outline-warm block">TEDx</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant block mt-xs">TEDx LEAD</span>
+        </button>
+        <button type="button" data-ms="recent" aria-pressed="false" class="ms-btn text-left p-md border border-dark-outline bg-carbon-black/60 hover:border-electric-blue">
+          <span class="font-display text-headline-md text-outline-warm block">RECENT</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant block mt-xs">DEVFEST / BTS</span>
+        </button>
+      </div>
+
+      <div id="milestone-panel" class="timeline-panel grid grid-cols-1 lg:grid-cols-12 gap-xl border border-dark-outline bg-carbon-black p-xl items-center" aria-live="polite">
+        <div class="lg:col-span-6 flex flex-col gap-md">
+          <span id="ms-year" class="font-display text-display-xl text-warm-white leading-none">2019</span>
+          <h3 id="ms-title" class="font-display text-headline-lg text-primary-70 uppercase">STARTED EXPLORING PHOTOGRAPHY</h3>
+          <p id="ms-desc" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+            First steps into visual observation—learning how framing, natural light, and patience turn ordinary environments into deliberate stories.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="h-80 border border-dark-outline bg-deep-midnight overflow-hidden relative">
+            <img id="ms-img" alt="Milestone visual" class="w-full h-full object-cover opacity-85">
+            <span class="absolute top-3 left-3 w-3 h-3 border-t border-l border-electric-blue pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute top-3 right-3 w-3 h-3 border-t border-r border-electric-blue pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute bottom-3 left-3 w-3 h-3 border-b border-l border-electric-blue pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-electric-blue pointer-events-none" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         05 // PHOTOGRAPHY ARCHIVE + LIGHTBOX
+         ========================================== -->
+    <section id="photography" class="kinetic-reveal bg-carbon-black px-page-margin py-section border-b border-dark-outline spatial-stage">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg pb-lg border-b border-dark-outline mb-lg">
+        <div>
+          <span class="kinetic-slide font-label text-label-mono text-primary-70 uppercase block mb-sm">05 // ARCHIVE</span>
+          <h2 class="kinetic-letters font-display text-display-xl text-warm-white uppercase">VISUAL STORYTELLING</h2>
+        </div>
+        <span class="kinetic-slide font-label text-label-mono text-dark-on-surface-variant uppercase">FOUR STORY CATEGORIES</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+        <button type="button" data-idx="0" class="gal-item card-3d md:col-span-5 md:row-span-2 h-[480px] border border-dark-outline bg-deep-midnight flex flex-col justify-between p-lg text-left hover:border-electric-blue">
+          <img data-photo="wildlife" alt="Wildlife photography" class="gallery-photo">
+          <span class="font-label text-label-mono text-primary-70 uppercase">01 / WILDLIFE</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant self-center">FIELD NOTES / WILDLIFE</span>
+          <span class="font-label text-label-mono text-warm-white uppercase">OPEN LIGHTBOX →</span>
+        </button>
+
+        <button type="button" data-idx="1" class="gal-item card-3d md:col-span-7 h-[234px] border border-dark-outline bg-deep-midnight flex flex-col justify-between p-lg text-left hover:border-electric-blue">
+          <img data-photo="events" alt="Live event photography" class="gallery-photo">
+          <span class="font-label text-label-mono text-primary-70 uppercase">02 / EVENTS</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant self-center">LIVE / DOCUMENTARY</span>
+          <span class="font-label text-label-mono text-warm-white uppercase">OPEN LIGHTBOX →</span>
+        </button>
+
+        <button type="button" data-idx="2" class="gal-item card-3d md:col-span-4 h-[234px] border border-dark-outline bg-deep-midnight flex flex-col justify-between p-lg text-left hover:border-electric-blue">
+          <img data-photo="portraitsTravel" alt="Portrait and travel photography" class="gallery-photo">
+          <span class="font-label text-label-mono text-primary-70 uppercase">03 / PORTRAITS + TRAVEL</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant self-center">PEOPLE / PLACES</span>
+          <span class="font-label text-label-mono text-warm-white uppercase">OPEN LIGHTBOX →</span>
+        </button>
+
+        <button type="button" data-idx="3" class="gal-item card-3d md:col-span-3 h-[234px] border border-dark-outline bg-deep-midnight flex flex-col justify-between p-lg text-left hover:border-electric-blue">
+          <img data-photo="cinematography" alt="Cinematography still" class="gallery-photo">
+          <span class="font-label text-label-mono text-primary-70 uppercase">04 / CINEMATOGRAPHY</span>
+          <span class="font-label text-label-mono text-dark-on-surface-variant self-center">LIGHT / MOVEMENT / STORY</span>
+          <span class="font-label text-label-mono text-warm-white uppercase">OPEN LIGHTBOX →</span>
+        </button>
+      </div>
+      <div class="mt-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md border border-dark-outline bg-deep-midnight p-lg">
+        <div>
+          <span class="font-label text-label-mono text-primary-70 uppercase">THE COMPLETE COLLECTION</span>
+          <p class="font-body text-body-md text-dark-on-surface-variant mt-xs">More frames, field notes, people, places, and moments behind the lens.</p>
+        </div>
+        <a href="photos.html" target="_blank" rel="noopener noreferrer" class="shrink-0 border border-electric-blue px-lg py-md font-label text-label-mono text-warm-white uppercase hover:bg-electric-blue/10">
+          EXPLORE THE PHOTO WALL ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         06 // ABOUT SHARAN (WARM WHITE CONTRAST)
+         ========================================== -->
+    <section id="about" class="kinetic-reveal relative bg-light-surface text-light-on-surface px-page-margin pt-section pb-lg overflow-hidden border-b border-light-outline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start pb-xl">
+        <div class="lg:col-span-5 relative">
+          <div class="relative w-4/5 h-[440px] border border-light-outline bg-light-surface-container flex items-center justify-center overflow-hidden">
+            <img data-photo="profile" alt="Portrait of Sharan Tej" class="absolute inset-0 w-full h-full object-cover">
+            <span class="relative z-10 font-label text-label-mono text-light-on-surface-variant">ENGINEER / STORYTELLER</span>
+          </div>
+          <div class="w-3/5 h-52 border border-light-outline bg-carbon-black -mt-20 ml-auto relative z-10 overflow-hidden">
+            <img data-photo="behindTheScenes" alt="Behind the scenes" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-lg">
+          <span class="kinetic-slide font-label text-label-mono text-light-primary uppercase">06 // ABOUT</span>
+          <h2 class="kinetic-letters font-display text-display-lg text-light-on-surface uppercase">
+            ENGINEER BY DEGREE. STORYTELLER BY PASSION.
+          </h2>
+          <p class="kinetic-slide font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Trained in Information Science Engineering, working across systems architecture, creative strategy, live event leadership, and documentary photography.
+          </p>
+        </div>
+      </div>
+
+      <div class="font-display text-display-hero text-outline-dark uppercase leading-none -mb-12 select-none" aria-hidden="true">SHARAN</div>
+    </section>
+
+    <!-- ==========================================
+         07 // CONTACT
+         ========================================== -->
+    <footer id="contact" class="kinetic-reveal min-h-[819px] bg-carbon-black px-page-margin pt-section pb-lg flex flex-col justify-between" data-stitch-vh="min-h-[819px]===min-h-[80vh]">
+      <div class="my-auto text-center flex flex-col items-center gap-lg">
+        <h2 class="kinetic-letters font-display text-display-xl text-warm-white uppercase">
+          THE NEXT CHAPTER<br>
+          IS STILL BEING<br>
+          <span class="text-primary-70">WRITTEN.</span>
+        </h2>
+        <p class="kinetic-slide font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+          Have a project, collaboration, or interesting idea? Let&#39;s create something meaningful.
+        </p>
+        <p class="font-label text-label-mono text-primary-70 uppercase">Open to meaningful creative collaborations</p>
+        <a href="https://www.linkedin.com/in/sharan-tej-1237b32bb/?skipRedirect=true" target="_blank" rel="noopener noreferrer" class="border border-electric-blue px-lg py-md font-label text-label-mono text-warm-white uppercase hover:bg-electric-blue/10">
+          CONNECT ON LINKEDIN ↗
+        </a>
+        <a href="mailto:sharantej77@gmail.com" class="border border-electric-blue px-lg py-md font-label text-label-mono text-warm-white uppercase hover:bg-electric-blue/10">
+          EMAIL: sharantej77@gmail.com ↗
+        </a>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-dark-outline pt-lg font-label text-label-mono text-dark-on-surface-variant uppercase">
+        <span>© SHARAN TEJ</span>
+        <a href="#hero" class="text-warm-white hover:text-primary-70">BACK TO TOP ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Lightbox Overlay -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-carbon-black flex flex-col justify-between p-page-margin" role="dialog" aria-modal="true" aria-label="Photography archive" tabindex="-1">
+    <div class="flex items-center justify-between">
+      <span id="lb-title" class="font-label text-label-mono text-primary-70 uppercase">ARCHIVE FRAME</span>
+      <button id="lb-close" type="button" aria-label="Close archive" class="font-label text-label-mono text-warm-white border border-dark-outline px-md py-xs">✕</button>
+    </div>
+    <div class="flex items-center justify-between gap-lg my-auto">
+      <button id="lb-prev" type="button" aria-label="Previous frame" class="font-label text-label-mono text-warm-white border border-dark-outline px-md py-sm">PREV</button>
+      <div class="lightbox-stage flex-1 border border-dark-outline bg-deep-midnight flex items-center justify-center" data-stitch-vh="h-[665px]===h-[65vh]">
+        <img id="lb-image" alt="" hidden>
+        <span id="lb-empty" class="relative z-10 font-label text-label-mono text-dark-on-surface-variant">CURATED FRAME / IMAGE SLOT</span>
+      </div>
+      <button id="lb-next" type="button" aria-label="Next frame" class="font-label text-label-mono text-warm-white border border-dark-outline px-md py-sm">NEXT</button>
+    </div>
+    <div class="flex items-center justify-between font-label text-label-mono text-dark-on-surface-variant uppercase">
+      <span id="lb-caption">DOCUMENTARY / EVENT STORYTELLING</span>
+      <span id="lb-counter" class="text-warm-white">01 / 04</span>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="eeb29192cec15196===../../images/journey_2019.jpg|||1d38107ef4485f65===../../images/dim_storytelling.jpg|||e783aca5248a2d57===../../images/dim_marketing.jpg|||1054f2dc56473e6c===../../images/dim_leadership.jpg|||15169f8eeff96a23===../../images/project_adastra.jpg|||1054f2dc56473e6c===../../images/dim_leadership.jpg|||511be10b682241f0===../../images/dim_technology.jpg">
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const root = document.documentElement;
+    const heroBg = document.getElementById("hero-bg-plane");
+    const heroPortal = document.getElementById("hero-portal-plane");
+    const heroFg = document.getElementById("hero-fg-plane");
+    const geoRing = document.getElementById("geo-ring");
+    const geoFrame = document.getElementById("geo-frame");
+    const geoAxis = document.getElementById("geo-axis");
+    const depthMeter = document.getElementById("depth-meter");
+    const evTicks = Array.from(document.querySelectorAll("#ev-meter .ev-tick"));
+    const navLinks = Array.from(document.querySelectorAll("header nav a"));
+    const progressSections = Array.from(document.querySelectorAll("main section[id], main footer[id]"));
+    const PHOTO_ASSETS = {
+      hero: "landscape.jpg",
+      technology: "dronetech.jpg",
+      marketing: "photo_21_2026-12-09_12-21-23.jpg",
+      leadership: "photo_53_2026-12-09_13-27-35.jpg",
+      visualStorytelling: "photo_44_2026-12-09_13-27-35.jpg",
+      adAstra: "photo_6_2026-12-09_13-27-42.jpg",
+      profile: "photo_87_2026-12-09_13-27-35.jpg",
+      behindTheScenes: "photo_54_2026-12-09_13-27-35.jpg",
+      wildlife: "photo_72_2026-12-09_13-27-35.jpg",
+      events: "photo_38_2026-12-09_13-27-35.jpg",
+      portraitsTravel: "photo_58_2026-12-09_13-27-35.jpg",
+      cinematography: "photo_35_2026-12-09_13-27-35.jpg"
+    };
+
+    document.querySelectorAll("[data-photo]").forEach(image => {
+      const source = PHOTO_ASSETS[image.dataset.photo];
+      if (!source) return;
+      image.addEventListener("error", () => {
+        image.dataset.imageFailed = "true";
+        console.warn(`Portfolio photo could not be loaded: ${source}`);
+      }, { once: true });
+      image.src = source;
+    });
+
+    const updateScrollProgress = () => {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      const progress = (window.scrollY / maxScroll) * 100;
+      root.style.setProperty("--scroll-progress", `${progress}%`);
+      const hero = document.getElementById("hero");
+      document.body.classList.toggle("is-beyond-hero", window.scrollY > hero.offsetHeight * 0.35);
+    };
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+
+    const cursor = document.querySelector(".custom-cursor");
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.body.classList.add("has-custom-cursor");
+      window.addEventListener("pointermove", e => {
+        cursor.style.left = `${e.clientX}px`;
+        cursor.style.top = `${e.clientY}px`;
+        cursor.classList.add("is-visible");
+      }, { passive: true });
+      document.addEventListener("pointerout", e => {
+        if (!e.relatedTarget) cursor.classList.remove("is-visible");
+      });
+      document.querySelectorAll("a, button").forEach(element => {
+        element.addEventListener("pointerenter", () => cursor.classList.add("is-hovering"));
+        element.addEventListener("pointerleave", () => cursor.classList.remove("is-hovering"));
+      });
+    }
+
+    const navSections = progressSections.filter(section => navLinks.some(link => link.hash === `#${section.id}`));
+    let navFramePending = false;
+    const updateActiveNav = () => {
+      if (navFramePending) return;
+      navFramePending = true;
+      requestAnimationFrame(() => {
+        navFramePending = false;
+        const markerY = window.innerHeight * 0.35;
+        let activeSection = navSections.find(section => {
+          const rect = section.getBoundingClientRect();
+          return rect.top <= markerY && rect.bottom > markerY;
+        });
+        if (!activeSection) {
+          activeSection = navSections.find(section => section.getBoundingClientRect().top > markerY) || navSections[navSections.length - 1];
+        }
+        navLinks.forEach(link => {
+          if (activeSection && link.hash === `#${activeSection.id}`) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    };
+    updateActiveNav();
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("resize", updateActiveNav);
+
+    document.querySelectorAll("img").forEach(img => {
+      const markFailedImage = () => { img.dataset.imageFailed = "true"; };
+      img.addEventListener("error", markFailedImage, { once: true });
+      img.addEventListener("load", () => { delete img.dataset.imageFailed; }, { once: true });
+      if (img.complete) {
+        if (img.naturalWidth === 0) markFailedImage();
+        else delete img.dataset.imageFailed;
+      }
+    });
+
+    // Kinetic Typography: split .kinetic-letters text nodes by word + staggered character spans
+    document.querySelectorAll(".kinetic-letters").forEach(el => {
+      let charIndex = 0;
+      const walk = node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          if (!text.trim()) return;
+          const frag = document.createDocumentFragment();
+          const parts = text.split(/(\s+)/);
+          for (const part of parts) {
+            if (!part) continue;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const wordSpan = document.createElement("span");
+              wordSpan.className = "inline-block whitespace-nowrap";
+              for (const ch of part) {
+                const span = document.createElement("span");
+                span.className = "kinetic-char";
+                span.style.animationDelay = `${Math.min(charIndex * 22, 420)}ms`;
+                span.textContent = ch;
+                wordSpan.appendChild(span);
+                charIndex++;
+              }
+              frag.appendChild(wordSpan);
+            }
+          }
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          Array.from(node.childNodes).forEach(walk);
+        }
+      };
+      walk(el);
+    });
+
+    // IntersectionObserver for kinetic section reveals
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("kinetic-active");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll(".kinetic-reveal").forEach(el => revealObserver.observe(el));
+    } else {
+      document.querySelectorAll(".kinetic-reveal").forEach(el => el.classList.add("kinetic-active"));
+    }
+
+    const updateEvMeter = activeIdx => {
+      evTicks.forEach((tick, idx) => {
+        const isActive = idx === activeIdx;
+        tick.classList.toggle("text-primary-70", isActive);
+        tick.classList.toggle("border-b", isActive);
+        tick.classList.toggle("border-electric-blue", isActive);
+        tick.classList.toggle("text-dark-on-surface-variant", !isActive);
+      });
+    };
+
+    // 3D Scroll-Driven Spatial Engine + Dynamic Lighting
+    if (!reducedMotion) {
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
+        const progress = y / maxScroll;
+
+        // Depth meter telemetry
+        if (depthMeter) depthMeter.textContent = `Z // ${String(Math.round(y * 0.4)).padStart(4, "0")}M`;
+
+        // Exposure meter reacts to light/dark sections
+        const aboutEl = document.getElementById("about");
+        let evIdx = 2; // 0 default
+        if (aboutEl) {
+          const rect = aboutEl.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.5 && rect.bottom > window.innerHeight * 0.3) {
+            evIdx = 4; // +2 on Warm White editorial surface
+          } else if (progress > 0.55) {
+            evIdx = 3; // +1
+          } else if (progress < 0.15) {
+            evIdx = 2; // 0
+          } else {
+            evIdx = 1; // -1 in deep dark chambers
+          }
+        }
+        updateEvMeter(evIdx);
+
+        // Multi-plane hero 3D parallax
+        if (y < 1100) {
+          heroBg.style.transform = `translate3d(0, ${y * 0.25}px, -120px) scale(${1.02 + y * 0.00025})`;
+          heroPortal.style.transform = `translate3d(0, ${y * 0.12}px, -40px) rotateZ(${y * 0.04}deg) scale(${1 + y * 0.0006})`;
+          heroFg.style.transform = `translate3d(0, ${-y * 0.08}px, 40px)`;
+        }
+
+        // Scroll-reactive floating architectural geometry
+        geoRing.style.transform = `translate3d(${Math.sin(progress * 6) * 40}px, ${-y * 0.12}px, 0) rotateX(${progress * 45}deg) rotateZ(${y * 0.06}deg)`;
+        geoFrame.style.transform = `translate3d(${Math.cos(progress * 5) * 30}px, ${-y * 0.08}px, 0) rotateY(${progress * 60}deg) rotateX(${progress * 25}deg)`;
+        geoAxis.style.transform = `translate3d(0, ${Math.sin(progress * 8) * 60}px, 0) rotateZ(${-y * 0.08}deg)`;
+
+        // Dynamic lighting shift across sections
+        root.style.setProperty("--lx", `${50 + Math.sin(progress * Math.PI * 2) * 30}%`);
+        root.style.setProperty("--ly", `${30 + Math.cos(progress * Math.PI * 2) * 25}%`);
+        root.style.setProperty("--lintensity", `${(0.18 + Math.sin(progress * Math.PI * 4) * 0.08).toFixed(2)}`);
+      }, { passive: true });
+
+      // Subtle pointer-reactive light & hero tilt
+      window.addEventListener("pointermove", e => {
+        const nx = e.clientX / window.innerWidth;
+        const ny = e.clientY / window.innerHeight;
+        root.style.setProperty("--lx", `${(nx * 100).toFixed(1)}%`);
+        root.style.setProperty("--ly", `${(ny * 100).toFixed(1)}%`);
+        if (window.scrollY < 700) heroFg.style.translate = `${((nx - 0.5) * -14).toFixed(1)}px ${((ny - 0.5) * -10).toFixed(1)}px`;
+      }, { passive: true });
+
+      document.querySelectorAll(".card-3d").forEach(card => {
+        card.addEventListener("pointermove", e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty("--tilt-x", `${(-y * 5).toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${(x * 5).toFixed(2)}deg`);
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
+        });
+      });
+    }
+
+    // Journey Milestone Switcher
+    const MS = {
+      "2019": { year: "2019", title: "STARTED EXPLORING PHOTOGRAPHY", desc: "First steps into visual observation—learning how framing, natural light, and patience turn ordinary environments into deliberate stories.", photo: "photo_1_2026-12-09_12-21-22.jpg" },
+      "2022": { year: "2022", title: "BEGAN DSLR PHOTOGRAPHY", desc: "Transitioned to dedicated DSLR workflows, building technical control over optics, exposure, and documentary composition.", photo: "photo_10_2026-12-09_12-21-23.jpg" },
+      "2023": { year: "2023", title: "WON FIRST INTERNATIONAL FILM AWARD", desc: "A first international win for filmmaking. The award title and festival can be added when you are ready to share them.", photo: "photo_22_2026-12-09_12-21-23.jpg" },
+      "teams": { year: "MEDIA TEAMS", title: "JOINED MEDIA TEAMS", desc: "Started participating in college creative activities and structured media production teams.", photo: "photo_74_2026-12-09_13-27-35.jpg" },
+      "adastra": { year: "AD ASTRA", title: "AD ASTRA LEADERSHIP", desc: "Progressed into social media strategy, photography workshops, and leading the 48-hour Ad Astra hackathon.", photo: "photo_73_2026-12-09_13-27-35.jpg" },
+      "tedx": { year: "TEDx MEDIA", title: "TEDxCITBENGALURU MEDIA LEAD", desc: "Progressed through media responsibilities to serve as Media Lead.", photo: "photo_51_2026-12-09_13-27-35.jpg" },
+      "recent": { year: "RECENT", title: "DEVFEST, TECH SUMMIT & FREELANCE", desc: "Freelance projects, Kognivera 24-hour shoot, Google DevFest Bengaluru 2026, and Bengaluru Tech Summit with Flycamp.", photo: "photo_27_2026-12-09_12-21-23.jpg" }
+    };
+    document.getElementById("ms-img").src = MS["2019"].photo;
+    document.querySelectorAll(".ms-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = MS[btn.dataset.ms];
+        const panel = document.getElementById("milestone-panel");
+        panel.classList.add("is-transitioning");
+        document.querySelectorAll(".ms-btn").forEach(b => {
+          b.classList.remove("border-electric-blue", "bg-carbon-black");
+          b.classList.add("border-dark-outline", "bg-carbon-black/60");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("border-electric-blue", "bg-carbon-black");
+        btn.classList.remove("border-dark-outline", "bg-carbon-black/60");
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("ms-year").textContent = m.year;
+        document.getElementById("ms-title").textContent = m.title;
+        document.getElementById("ms-desc").textContent = m.desc;
+        document.getElementById("ms-img").src = m.photo;
+        requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.remove("is-transitioning")));
+      });
+    });
+
+    // Lightbox
+    const FRAMES = [
+      { title: "01 / WILDLIFE", caption: "FIELD NOTES / WILDLIFE", photo: "wildlife" },
+      { title: "02 / EVENTS", caption: "LIVE / DOCUMENTARY", photo: "events" },
+      { title: "03 / PORTRAITS + TRAVEL", caption: "PEOPLE / PLACES", photo: "portraitsTravel" },
+      { title: "04 / CINEMATOGRAPHY", caption: "LIGHT / MOVEMENT / STORY", photo: "cinematography" }
+    ];
+    let cur = 0;
+    const lb = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lb-image");
+    const lightboxEmpty = document.getElementById("lb-empty");
+    let lastFocusedElement = null;
+    let previousBodyOverflow = "";
+    let frameTransitionTimer;
+    const showFrame = i => {
+      const wasHidden = lb.classList.contains("hidden");
+      const previousFrame = cur;
+      cur = (i + FRAMES.length) % FRAMES.length;
+      const movingForward = cur > previousFrame || (previousFrame === FRAMES.length - 1 && cur === 0);
+      const movingBackward = cur < previousFrame || (previousFrame === 0 && cur === FRAMES.length - 1);
+      const photoSource = PHOTO_ASSETS[FRAMES[cur].photo];
+      document.getElementById("lb-title").textContent = FRAMES[cur].title;
+      document.getElementById("lb-caption").textContent = FRAMES[cur].caption;
+      document.getElementById("lb-counter").textContent = `0${cur + 1} / 0${FRAMES.length}`;
+      lb.dataset.frame = String(cur);
+      lb.classList.toggle("is-next", movingForward);
+      lb.classList.toggle("is-prev", movingBackward);
+      lb.classList.add("is-changing");
+      window.clearTimeout(frameTransitionTimer);
+      if (photoSource) {
+        lightboxEmpty.hidden = true;
+        lightboxImage.hidden = false;
+        lightboxImage.alt = FRAMES[cur].title;
+        lightboxImage.onerror = () => {
+          lightboxImage.hidden = true;
+          lightboxEmpty.hidden = false;
+          console.warn(`Portfolio photo could not be loaded: ${photoSource}`);
+        };
+        requestAnimationFrame(() => { lightboxImage.src = photoSource; });
+      } else {
+        lightboxImage.onerror = null;
+        lightboxImage.removeAttribute("src");
+        lightboxImage.hidden = true;
+        lightboxEmpty.hidden = false;
+      }
+      lb.classList.remove("hidden");
+      frameTransitionTimer = window.setTimeout(() => lb.classList.remove("is-changing"), 280);
+      if (wasHidden) {
+        lastFocusedElement = document.activeElement;
+        previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        document.getElementById("lb-close").focus();
+      }
+    };
+    const closeLightbox = () => {
+      lb.classList.add("hidden");
+      document.body.style.overflow = previousBodyOverflow;
+      if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
+    };
+    document.querySelectorAll(".gal-item").forEach(el => el.addEventListener("click", () => showFrame(Number(el.dataset.idx))));
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => showFrame(cur - 1));
+    document.getElementById("lb-next").addEventListener("click", () => showFrame(cur + 1));
+    window.addEventListener("keydown", e => {
+      if (lb.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showFrame(cur - 1);
+      if (e.key === "ArrowRight") showFrame(cur + 1);
+      if (e.key === "Tab") {
+        const focusable = Array.from(lb.querySelectorAll("button:not([disabled])"));
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  </script>
+
+
+</body></html>
